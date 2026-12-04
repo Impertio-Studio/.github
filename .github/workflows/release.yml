@@ -35,6 +35,8 @@ jobs:
   release:
     name: Tag + Release on version bump
     runs-on: ubuntu-latest
+    # A normal run takes seconds; the limit stops a hung job long before GitHub's own six hours.
+    timeout-minutes: 5
     steps:
       - name: Checkout caller repo (at the merged commit)
         uses: actions/checkout@v4

@@ -74,6 +74,13 @@ een `VERSION`-bestand. Elk repo heeft precies een version-bron.
 Vanaf dat moment: bij elke release (bump van de version + CHANGELOG-sectie, dan
 merge naar `main`) zet de workflow automatisch de tag en de GitHub Release.
 
+## Tijdslimiet
+
+De job van de herbruikbare workflow heeft een tijdslimiet van vijf minuten (`timeout-minutes`), zoals de afspraken over
+GitHub Actions vragen (`ACTIONS.md` in impertio-conventies). Een gewone run duurt seconden: twaalf seconden op
+impertio-huisstijl, gemeten op 4 december 2026. Een aanroepende workflow kan die grens niet zelf zetten; hij staat
+daarom hier.
+
 ## Rechten
 
 De workflow heeft `contents: write` nodig om tags en releases te maken. Zowel de
